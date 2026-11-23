@@ -1,0 +1,13 @@
+{
+  "name": "eyad-pr-tools",
+  "owner": {
+    "name": "Eyad Yousry"
+  },
+  "plugins": [
+    {
+      "name": "nour-pr-manager",
+      "source": "./cowork-plugin/nour-pr-manager",
+      "description": "Nour, a senior PR manager for press releases, pitches, crisis response, PR plans, social posts and coverage reports."
+    }
+  ]
+}

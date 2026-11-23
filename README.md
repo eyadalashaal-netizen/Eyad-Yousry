@@ -53,3 +53,21 @@ outputs/                ← everything Nour writes for you
 ```
 
 Want to rename Nour or change the personality? Edit `CLAUDE.md`.
+
+## Use Nour in Claude Cowork (desktop app)
+
+Nour is also packaged as a Cowork plugin in `cowork-plugin/nour-pr-manager/`.
+
+**Option A: upload the zip**
+1. Download `cowork-plugin/nour-pr-manager.zip` from this repo.
+2. In the Claude desktop app, open **Cowork** → plugins / customize → upload a plugin,
+   and choose the zip.
+
+**Option B: add this repo as a plugin marketplace**
+In Cowork's plugin settings, add a marketplace from GitHub:
+`eyadalashaal-netizen/Eyad-Yousry`, then install **nour-pr-manager**.
+
+Then start a Cowork task, select this folder (so Nour can read `brand/` and save to
+`outputs/`), and say: "Hi Nour, good morning". If you connect Gmail, Google Calendar
+or Slack in Cowork, Nour can use them for briefings and drafts, but will never send
+anything without your OK.

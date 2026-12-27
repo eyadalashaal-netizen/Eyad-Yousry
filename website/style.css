@@ -89,4 +89,4 @@ dialog::backdrop{background:rgba(8,30,28,.6)}
  .pd{grid-template-columns:minmax(0,1fr)}.big{margin-inline:calc(var(--pad)*-1)}.big img{max-height:none;aspect-ratio:auto}.ths{padding-inline:var(--pad)}.pinfo{position:static}.buy{max-width:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media(min-width:761px){.hero{height:min(calc(100vh - 72px),58vw);min-height:460px}.rail{align-self:start}}
+@media(min-width:761px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}.copy h1{font-size:clamp(32px,4vw,60px)}}

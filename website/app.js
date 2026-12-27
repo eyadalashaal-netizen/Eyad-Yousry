@@ -2,7 +2,7 @@
 const WA = '201038986161';
 const FALLBACK = 'https://claude.ai/artifact/3eyeFXrHR1mBDm7DFMXc77'; // الكتالوج القديم: بيتستخدم في لينكات المعاينة بس
 const M = window.MODELS, $ = id => document.getElementById(id);
-const full = p => `img/${p}.jpg`, thumb = p => `img/t/${p}.webp`;
+const full = p => `img/m/${p}.webp`, thumb = p => `img/t/${p}.webp`;
 const key = c => c.photos[0].split('-')[1];
 const find = code => M.find(m => m.code === +code);
 const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
@@ -12,10 +12,6 @@ const preview = !/^https?:$/.test(location.protocol) || /claude|localhost|127\.0
 const link = (m, c) => (preview ? FALLBACK : new URL(`${m.code}.html`, location.href).href.split('#')[0]) + `#m${m.code}-${key(c)}`;
 const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e.h); e.h = setTimeout(() => e.classList.remove('on'), 2600); };
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
-
-/* الشماعات في أول الصفحة */
-$('rail').insertAdjacentHTML('beforeend', [[7001, 3], [7008, 0], [7015, 2]].map(([code, i]) => { const m = find(code), c = m.colors[i];
-  return `<a class="hang" href="#m${code}-${key(c)}"><svg aria-hidden="true"><use href="#i-hook"/></svg><img src="${full(c.photos[0])}" alt="${m.category}، موديل ${code} ${c.name}" width="900" height="1350" fetchpriority="high"><span>${code}</span></a>`; }).join(''));
 
 /* الموديلات */
 let cat = 'الكل';
@@ -43,7 +39,7 @@ const msg = (m, c, s, n) => `كود ${m.code} - لون: ${c.name} - مقاس: ${
 const drawProduct = () => {
   const m = cur, c = m.colors[ci], i = M.indexOf(m), pv = M[i - 1], nx = M[i + 1];
   $('product').innerHTML = `<a class="back" href="#models"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg>كل الموديلات</a>
-  <div class="pd"><div class="big"><img src="${full(c.photos[ph])}" alt="${m.category}، موديل ${m.code} ${c.name}" width="900" height="1350">
+  <div class="pd"><div class="big"><img style="background:url(${thumb(c.photos[ph])}) top/contain no-repeat" fetchpriority="high" src="${full(c.photos[ph])}" alt="${m.category}، موديل ${m.code} ${c.name}" width="900" height="1350">
     ${c.photos.length > 1 ? `<div class="ths" id="ths">${c.photos.map((p, k) => `<button type="button" aria-label="صورة ${k + 1}" aria-pressed="${k === ph}"><img src="${thumb(p)}" alt=""></button>`).join('')}</div>` : ''}</div>
   <div class="pinfo"><p class="cat">${m.category}</p><h1>موديل ${m.code}</h1><p class="desc">${m.desc}</p>${m.price ? `<p class="price">${price(m)}</p>` : ''}
     <p class="lab">اللون: <span>${c.name}، من ${nCol(m.colors.length)}</span></p><div class="sws" id="psw" role="group" aria-label="اللون">${sw(m, ci)}</div>
@@ -64,6 +60,7 @@ $('product').onclick = e => {
 };
 
 /* التنقل: ‎#m7004-olive‎ بيفتح الموديل باللون */
+$('grid').addEventListener('pointerdown', e => { const a = e.target.closest('.card>a'); if (a) { const h = /m(\d+)-(.+)$/.exec(a.hash); new Image().src = full(find(h[1]).colors.find(c => key(c) === h[2]).photos[0]); } });
 const title = 'لاكازا ستور | عبايات وجلابيات قطيفة';
 const route = () => {
   const h = /^#m(\d+)-([a-z]+)$/.exec(location.hash), m = h ? find(h[1]) : !location.hash && document.documentElement.dataset.model && find(document.documentElement.dataset.model);
@@ -100,5 +97,5 @@ $('bag').onclick = e => {
   bag[k].n += b.dataset.d ? +b.dataset.d : -bag[k].n; if (bag[k].n < 1) bag.splice(k, 1); drawBag();
   ($('bagList').querySelector(b.dataset.d ? `[data-k="${k}"] [data-d="${b.dataset.d}"]` : '.rm') || $('bagX')).focus();
 };
-drawGrid(); drawBag(); route();
+drawGrid(); drawBag(); route(); document.documentElement.classList.remove('pre');
 }

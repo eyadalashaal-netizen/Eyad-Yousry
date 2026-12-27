@@ -8,16 +8,19 @@
 <meta property="og:title" content="موديل 7008، جلابيات قطيفة | لاكازا ستور">
 <meta property="og:description" content="جلابية قطيفة بصفوف ستراس على الصدر وشريط طولي، حزام مشغول وأكمام واسعة. الألوان: نبيتي، بترولي، منت، بنفسجي، بيج.">
 <meta property="og:image" content="img/7008b-red.jpg">
+<link rel="preload" as="image" href="img/m/7008b-red.webp" fetchpriority="high">
 <meta name="claude:search" content="Arabic online shop website for an abaya and velvet jalabiya store. Visitors browse 18 models, filter by category, switch colours, pick a size, fill a bag and send the order by WhatsApp. Deep green and marigold look with large garment photos.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta name="theme-color" content="#123f3b">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/plex-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/messiri-700.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(document.documentElement.dataset.model||/^#m\d/.test(location.hash))document.documentElement.classList.add('pre')</script>
 <link rel="stylesheet" href="style.css">
+<script src="models.js" defer></script>
+<script src="app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#models">روحي للموديلات</a>
@@ -44,6 +47,9 @@
     </div>
     <div class="rail" id="rail">
       <svg class="wire" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M-5 4Q200 34 405 4" fill="none" stroke="#f0b43a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+      <a class="hang" href="#m7001-emerald"><svg aria-hidden="true"><use href="#i-hook"/></svg><img src="img/t/7001-emerald.webp" srcset="img/t/7001-emerald.webp 480w, img/m/7001-emerald.webp 900w" sizes="(max-width:760px) 30vw, 20vw" alt="عبايات، موديل 7001 أخضر زمردي" width="900" height="1350" fetchpriority="high"><span>7001</span></a>
+      <a class="hang" href="#m7008-red"><svg aria-hidden="true"><use href="#i-hook"/></svg><img src="img/t/7008b-red.webp" srcset="img/t/7008b-red.webp 480w, img/m/7008b-red.webp 900w" sizes="(max-width:760px) 30vw, 20vw" alt="جلابيات قطيفة، موديل 7008 نبيتي" width="900" height="1350" fetchpriority="high"><span>7008</span></a>
+      <a class="hang" href="#m7015-petrol"><svg aria-hidden="true"><use href="#i-hook"/></svg><img src="img/t/7015-petrol.webp" srcset="img/t/7015-petrol.webp 480w, img/m/7015-petrol.webp 900w" sizes="(max-width:760px) 30vw, 20vw" alt="جلابيات قطيفة، موديل 7015 بترولي" width="900" height="1350" fetchpriority="high"><span>7015</span></a>
     </div>
   </section>
 
@@ -70,7 +76,7 @@
   </section>
 
   <section class="visit" id="visit">
-    <img src="img/7003-black-2.jpg" alt="تطريز الصدر والأكمام في بشت قطيفة أسود، موديل 7002" loading="lazy" width="900" height="1350">
+    <img src="img/m/7003-black-2.webp" alt="تطريز الصدر والأكمام في بشت قطيفة أسود، موديل 7002" loading="lazy" width="900" height="1350">
     <div><h2>تعالي شوفي القطيفة بإيدك</h2>
       <p>فرع المريوطية، كرداسة<br>طريق المريوطية، جنب الشارع السياحي</p>
       <div class="cta"><a class="btn green" href="https://www.google.com/maps/search/?api=1&query=La+Casa+Store+%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D9%88%D8%B7%D9%8A%D8%A9+%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9" target="_blank" rel="noopener">دوّري علينا في الخريطة</a></div>
@@ -92,7 +98,5 @@
   <a class="btn green" id="waAll" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>ابعتي الطلب على واتساب</a>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="models.js"></script>
-<script src="app.js"></script>
 </body>
 </html>

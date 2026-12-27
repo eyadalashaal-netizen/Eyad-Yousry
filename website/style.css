@@ -48,7 +48,7 @@ nav{display:flex;gap:4px;margin-inline-end:auto}nav a{padding:10px 14px;text-dec
 .order{background:var(--gold);padding:clamp(48px,7vw,96px) var(--pad)}
 .order ol{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);font-size:18px}
 .order li b{display:block;font:700 30px/1.4 "El Messiri",Tahoma,sans-serif}
-.order dl{margin:48px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);border-top:2px solid var(--ink);padding-top:22px}
+.order dl{margin:48px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);border-top:2px solid var(--ink);padding-top:22px}
 .order dt{font-weight:500}.order dd{margin:0}.order dt+dd{font-weight:700;font-size:clamp(20px,2.2vw,28px);line-height:1.4}
 
 .visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--mist);align-items:center}
